@@ -1,0 +1,142 @@
+    :root {
+    --bg-color: #0d0d0d;
+    --text-color: #555;
+    --highlight-color: #fff;
+    --media-width: 320px;
+    --media-height: 180px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+}
+
+.anime-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.anime-item {
+    font-size: 5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+    letter-spacing: -2px;
+    line-height: 1;
+    z-index: 2;
+}
+
+.anime-item:hover {
+    color: var(--highlight-color);
+    z-index: 10;
+}
+
+/* Base style for the popup media container */
+.popup-media {
+    position: absolute;
+    width: var(--media-width);
+    height: var(--media-height);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s cubic-bezier(0.165, 0.84, 0.44, 1),
+        transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+        visibility 0.3s;
+    background: #000;
+}
+
+.popup-media img,
+.popup-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Hover State - Use a class 'active' managed by JS, or adjacent sibling selector if structure allows.
+   Here we'll nest the popup in the item for easier relative positioning, or manage entirely via JS.
+   Structure: 
+   <li class="anime-item">
+      <span>Name</span>
+      <div class="popup-media [pos-class]">...</div>
+   </li>
+*/
+
+.anime-item:hover .popup-media {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* POSITIONS */
+
+/* 1st Type: Left */
+.anime-item .popup-media.pos-left {
+    top: 50%;
+    right: 100%;
+    transform-origin: center right;
+    margin-right: 40px;
+    /* Space from text */
+    transform: translateY(-50%) scale(0.8) rotate(var(--tilt-angle, 0deg));
+}
+
+.anime-item:hover .popup-media.pos-left {
+    transform: translateY(-50%) scale(1) rotate(var(--tilt-angle, 0deg));
+}
+
+/* 2nd Type: Right */
+.anime-item .popup-media.pos-right {
+    top: 50%;
+    left: 100%;
+    transform-origin: center left;
+    margin-left: 40px;
+    /* Space from text */
+    transform: translateY(-50%) scale(0.8) rotate(var(--tilt-angle, 0deg));
+}
+
+.anime-item:hover .popup-media.pos-right {
+    transform: translateY(-50%) scale(1) rotate(var(--tilt-angle, 0deg));
+}
+
+/* 3rd Type: Top */
+.anime-item .popup-media.pos-top {
+    bottom: 100%;
+    left: 50%;
+    transform-origin: bottom center;
+    margin-bottom: 20px;
+    /* Space from text */
+    transform: translateX(-50%) scale(0.8) rotate(var(--tilt-angle, 0deg));
+}
+
+.anime-item:hover .popup-media.pos-top {
+    transform: translateX(-50%) scale(1) rotate(var(--tilt-angle, 0deg));
+}
+
+/* Random Tilt is applied via inline style --tilt-angle in JS */
